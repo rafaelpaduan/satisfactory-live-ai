@@ -1,0 +1,9 @@
+.env
+.env.*
+*.ini
+*.log
+*.sav
+*.token
+*.secret
+*.secrets.*
+token*.txt
