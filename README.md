@@ -1,6 +1,10 @@
 # Satisfactory Live AI
 
-Scripts PowerShell para consultar uma partida aberta, estimar qual refinaria está na direção do jogador e marcar, pausar ou religar uma refinaria por ID. Esta etapa usa o FicsIt Remote Monitoring (FRM) em uma partida local de **Satisfactory para Windows**.
+Projeto para operar uma fábrica de Satisfactory por conversa natural, usando o contexto do jogador e ferramentas expostas por um serviço local em Go. A próxima entrega solicitada inclui um painel simples para acompanhar posição, direção e equipamentos candidatos em tempo real.
+
+O [contexto completo do projeto](docs/PROJECT_CONTEXT.md) registra os objetivos, o ambiente, as evidências dos testes, os limites conhecidos e a próxima implementação. O [prompt de continuidade](docs/NEXT_SESSION_PROMPT.md) pode ser copiado para uma nova sessão de IA.
+
+A prova de conceito atual reúne scripts PowerShell para consultar uma partida aberta, estimar qual refinaria está na direção do jogador e marcar, pausar ou religar uma refinaria por ID. Esta etapa usa o FicsIt Remote Monitoring (FRM) em uma partida local de **Satisfactory para Windows**.
 
 ## O que foi validado dentro do jogo
 
@@ -70,7 +74,7 @@ O script consulta `IsPaused` antes e depois da ação. `IsProducing` descreve a 
 
 - A lista inclui candidatas estimadas a partir da posição do personagem e do ponto registrado de cada refinaria. Ela funciona como indicação visual em locais conhecidos. Máquinas alinhadas, em andares diferentes ou atrás de obstáculos podem aparecer como candidatas.
 - `getMapMarkers` consulta os marcadores do mapa. O ping temporário de atenção é um objeto separado. Nesta etapa, o ping serve para **mostrar** a localização de um ID já escolhido.
-- Para resolver **“essa máquina”** pelo objeto que a mira atingiu, a próxima implementação é uma consulta de colisão dentro do jogo, com leitura da câmera e retorno do ID do equipamento. Áreas nomeadas e a interface MCP por voz entram depois dessa identificação.
+- A próxima entrega solicitada é o serviço Go com um painel de posição, direção e candidatas da mira. A identificação do objeto efetivamente atingido requer consulta de colisão dentro do jogo. O contexto completo descreve essa extensão, as áreas nomeadas e a integração MCP/voz.
 
 ## Referências
 
